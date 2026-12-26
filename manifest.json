@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Reel Timer",
+  "version": "1.0.0",
+  "description": "An agent that turns an article into a Hinglish reel script, then times it and fact-checks it until it passes.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "sidePanel", "storage"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Open Reel Timer on this article" },
+  "side_panel": { "default_path": "panel.html" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

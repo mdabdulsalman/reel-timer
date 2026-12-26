@@ -1,0 +1,80 @@
+/* An editing timeline: every draft is a clip, and the shaded window is where it has to end. */
+:root {
+  color-scheme: light;
+  --sheet: #eef1f8;
+  --card: #ffffff;
+  --ink: #1a2147;
+  --soft: #535c84;
+  --line: #c9d0e4;
+  --over: #b8275a;
+  --fits: #0b7663;
+  --marker: #ffe169;
+  --title: Bahnschrift, "DIN Alternate", "Avenir Next Condensed", "Roboto Condensed", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--sheet); color: var(--ink); font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 0; }
+main { padding: 8px 16px 32px; }
+h1, h2 { font-family: var(--title); font-stretch: semi-condensed; margin: 0; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 22px; }
+h2 { font-size: 17px; margin-bottom: 8px; }
+section, #saved { margin-top: 24px; }
+
+label { display: block; font-weight: 600; margin: 12px 0 4px; }
+.optional { font-weight: 400; color: var(--soft); }
+.hint { margin: 4px 0 0; color: var(--soft); font-size: 13px; }
+input, textarea, select { width: 100%; font: inherit; color: inherit; background: var(--card); border: 1px solid #8a94b8; border-radius: 4px; padding: 7px 9px; }
+textarea { resize: vertical; display: block; }
+::placeholder { color: #69729a; opacity: 1; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #5b7cfa; outline-offset: 1px; }
+
+button { font: inherit; font-weight: 600; border-radius: 4px; padding: 8px 14px; cursor: pointer; border: 1px solid var(--ink); }
+button:disabled { opacity: .55; cursor: default; }
+.primary { width: 100%; margin-top: 16px; background: var(--ink); color: #fff; }
+.secondary { background: var(--card); color: var(--ink); }
+.quiet { background: none; border-color: transparent; padding: 4px 6px; margin-right: -6px; text-decoration: underline; text-underline-offset: 3px; }
+#stop { width: 100%; margin-top: 8px; }
+.row { display: flex; gap: 8px; margin-top: 12px; }
+summary { cursor: pointer; }
+details { margin-top: 12px; }
+#paste textarea { margin-top: 8px; }
+#settings { margin: 10px 16px 0; padding: 2px 14px 14px; background: var(--card); border-radius: 6px; }
+
+#status { margin: 14px 0 0; padding-left: 10px; border-left: 3px solid var(--ink); overflow-wrap: anywhere; }
+#status.problem { border-color: var(--over); }
+
+/* Timeline */
+#ruler { position: relative; padding-top: 22px; }
+#window { position: absolute; top: 0; bottom: 0; background: #d3ece5; border-right: 2px solid var(--fits); }
+#window-label { position: absolute; top: 0; right: 4px; font-size: 12px; color: #07594b; white-space: nowrap; }
+#bars { position: relative; list-style: none; margin: 0; padding: 4px 0; }
+#bars li { display: flex; align-items: center; min-height: 26px; margin: 5px 0; }
+.bar { height: 26px; border-radius: 3px; background: var(--over); color: #fff; font: 600 14px/26px var(--title); padding: 0 8px; white-space: nowrap; font-variant-numeric: tabular-nums; min-width: 62px; }
+.fits .bar { background: var(--fits); }
+
+/* Result */
+#result { background: var(--card); border-radius: 6px; padding: 14px; }
+#result-meta { margin: 0 0 10px; color: var(--soft); }
+#script { white-space: pre-wrap; font-size: 16px; line-height: 1.6; margin: 0 0 12px; overflow-wrap: anywhere; }
+dl { margin: 8px 0 0; }
+dt { font-weight: 600; margin-top: 10px; }
+dd { margin: 2px 0 0; }
+mark { background: var(--marker); color: inherit; padding: 1px 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Steps */
+#steps { list-style: none; margin: 0; padding: 0; }
+#steps > li { padding: 9px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.why { margin: 0 0 2px; }
+.tool { font-weight: 600; margin: 0; }
+.outcome { margin: 0; }
+.bad { color: var(--over); }
+.good { color: var(--fits); }
+.problems { margin: 2px 0 0; padding-left: 18px; }
+#steps details { margin-top: 4px; color: var(--soft); font-size: 13px; }
+pre { margin: 6px 0 0; padding: 8px; max-height: 220px; overflow: auto; background: var(--card); color: var(--ink); font: 12px/1.45 Consolas, ui-monospace, monospace; white-space: pre-wrap; }
+
+#saved-list { list-style: none; margin: 4px 0 0; padding: 0; }
+#saved-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding: 6px 0; }
+#saved-list button { padding: 4px 10px; flex: none; }

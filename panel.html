@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reel Timer</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <h1>Reel Timer</h1>
+    <button id="settings-toggle" class="quiet" aria-expanded="false" aria-controls="settings">Settings</button>
+  </header>
+
+  <form id="settings" hidden>
+    <label for="api-key">Gemini API key</label>
+    <input id="api-key" type="password" autocomplete="off" spellcheck="false">
+    <p class="hint">Stored only in this browser. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a key</a></p>
+
+    <label for="model">Model</label>
+    <input id="model" spellcheck="false">
+
+    <label for="pace">Speaking pace, in words per minute</label>
+    <input id="pace" type="number" min="80" max="260" step="5">
+    <p class="hint">Read a saved script aloud and time it. If you're faster than the estimate, raise this number.</p>
+
+    <label for="style">Script style</label>
+    <textarea id="style" rows="3"></textarea>
+
+    <button type="submit" class="primary">Save settings</button>
+  </form>
+
+  <main>
+    <form id="run">
+      <label for="angle">Angle <span class="optional">(optional)</span></label>
+      <textarea id="angle" rows="2" placeholder="What this means for engineers in India"></textarea>
+
+      <label for="length">Longest it can run</label>
+      <select id="length">
+        <option value="30">30 seconds</option>
+        <option value="45" selected>45 seconds</option>
+        <option value="60">60 seconds</option>
+      </select>
+
+      <details id="paste">
+        <summary>Paste the article instead of reading the tab</summary>
+        <textarea id="pasted" rows="5" aria-label="Article text"></textarea>
+      </details>
+
+      <button id="start" type="submit" class="primary">Write the script</button>
+      <button id="stop" type="button" class="secondary" hidden>Stop</button>
+    </form>
+
+    <p id="status" role="status" hidden></p>
+
+    <section id="drafts" hidden>
+      <h2>Drafts</h2>
+      <div id="ruler">
+        <div id="window" aria-hidden="true"><span id="window-label"></span></div>
+        <ol id="bars"></ol>
+      </div>
+    </section>
+
+    <section id="result" hidden>
+      <h2 id="result-title"></h2>
+      <p id="result-meta"></p>
+      <p id="script"></p>
+      <button id="copy-script" type="button" class="secondary">Copy script</button>
+      <details>
+        <summary id="claims-summary"></summary>
+        <dl id="claims"></dl>
+      </details>
+    </section>
+
+    <section id="trace" hidden>
+      <h2>Agent steps</h2>
+      <ol id="steps"></ol>
+      <div class="row">
+        <button id="download-log" type="button" class="secondary">Download log</button>
+        <button id="copy-log" type="button" class="secondary">Copy log</button>
+      </div>
+    </section>
+
+    <details id="saved" hidden>
+      <summary id="saved-summary"></summary>
+      <ul id="saved-list"></ul>
+    </details>
+  </main>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>
