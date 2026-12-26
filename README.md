@@ -31,29 +31,36 @@ Every LLM call carries the whole conversation so far. The panel shows each reaso
 | `check_claims` | Looks up every number, name, quotation and listed claim in the article | "Bad arguments for check_claims: arguments is missing "claims"" |
 | `save_script` | Saves the script, but only if that exact version passed both checks | "Not saved. This exact script has not passed check_claims." |
 
-## Example run
+## Example runs
 
 | Example | Tools the agent used | Log |
 |---|---|---|
+| [Walmart's boxes are too tall for its robots](https://www.supplychain247.com/article/walmart-warehouse-automation-packaging-robot-costs/robotics), 45 seconds | `read_article` x1, `estimate_duration` x3, `check_claims` x2, `save_script` x1 | [Full log](logs/walmart-robots.md) |
 | [UPI's record November](https://www.freepressjournal.in/business/upi-hits-record-824-million-daily-transactions-in-november), 45 seconds | `read_article` x1, `estimate_duration` x6, `check_claims` x6, `save_script` x1 | [Full log](logs/upi-november-2026.md) |
 
-What happened, over 15 LLM calls:
+### Walmart: 8 LLM calls
+
+1. The first draft ran 47 seconds, so `estimate_duration` rejected it. The agent cut it to 42.
+2. `check_claims` caught "20 saal" (20 years). The article says "more than two decades".
+3. The agent corrected the line. The script passed both checks at 44 seconds and was saved.
+
+### UPI: 15 LLM calls
 
 1. The first draft ran 51 seconds, so `estimate_duration` rejected it. The agent cut it to 44.
 2. `check_claims` then rejected five versions in a row. Some source quotes weren't the article's exact words, and the checker didn't yet understand "lakh crore".
 3. The agent rewrote the script without the lakh crore figures. It passed both checks at 43 seconds and was saved.
 
-The run exposed that lakh crore gap, and it has since been fixed in `src/checks.js` with a test.
+The UPI run exposed that lakh crore gap, and it has since been fixed in `src/checks.js` with a test.
 
-The log is complete except for the article's own text, which is shortened with a link to the original.
+Both logs are complete except for the articles' own text, which is shortened with a link to the original.
 
 ## What the checks can miss
 
 - The time is an estimate. Read a script aloud once and adjust **Speaking pace** in Settings to match your voice.
 - Numbers, names and quotations are checked by code. A false statement with none of those is only checked if the agent lists it as a claim.
 - The code confirms that a source quote is really in the article. It can't judge whether the quote's meaning fully supports the claim, so read the claims list before recording.
-- It can't spot exaggeration. In the run above, the script says UPI broke "all" records, but the article only reports records for average daily volume and value.
-- It checks the script against the article, not against the world. If the article is wrong, the script will be too.
+- It can't spot exaggeration or lost detail. The UPI script says "all" records were broken, but the article only reports records for average daily volume and value. The Walmart script says about 200 buildings are changing, but the article says most of them are.
+- Some pages mix other headlines in with the article. A number from one of those headlines would count as being in the article.
 
 ## Privacy
 
